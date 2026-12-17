@@ -1,0 +1,191 @@
+@import 'tailwindcss';
+
+/*
+  Tokens are derived from one background + one foreground with color-mix,
+  the same trick cliamp.stream uses, so every surface stays in one family.
+*/
+:root {
+  --bg: #0a0c10;
+  --fg: #eef1f6;
+  --cyan: #22d3ee;
+  --green: #34d399;
+  --amber: #fbbf24;
+  --red: #f87171;
+  --panel: color-mix(in srgb, var(--bg) 93%, var(--fg));
+  --screen: color-mix(in srgb, var(--bg) 97%, var(--fg));
+  --raised: color-mix(in srgb, var(--bg) 88%, var(--fg));
+  --line: rgba(255, 255, 255, 0.08);
+  --rim: rgba(255, 255, 255, 0.16);
+  --secondary: color-mix(in srgb, var(--fg) 84%, var(--bg));
+  --muted: color-mix(in srgb, var(--fg) 62%, var(--bg));
+  --gutter: clamp(18px, 5vw, 56px);
+  --row: 24px;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-fg: var(--fg);
+  --color-panel: var(--panel);
+  --color-screen: var(--screen);
+  --color-raised: var(--raised);
+  --color-line: var(--line);
+  --color-rim: var(--rim);
+  --color-secondary: var(--secondary);
+  --color-muted: var(--muted);
+  --color-cyan: var(--cyan);
+  --color-green: var(--green);
+  --color-amber: var(--amber);
+  --color-red: var(--red);
+  --font-sans: var(--font-schibsted), system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 84px;
+  background: var(--bg);
+}
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+::selection {
+  background: color-mix(in srgb, var(--cyan) 35%, transparent);
+}
+
+:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+.wrap {
+  width: 100%;
+  max-width: 1180px;
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+.section {
+  padding-block: clamp(56px, 9vw, 112px);
+}
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--cyan);
+}
+.h2 {
+  font-size: clamp(28px, 4vw, 44px);
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+  font-weight: 650;
+}
+.lede {
+  color: var(--secondary);
+  font-size: clamp(16px, 1.5vw, 18px);
+  line-height: 1.6;
+  max-width: 62ch;
+}
+
+.card {
+  min-width: 0;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  transition:
+    transform 0.2s ease,
+    border-color 0.2s ease,
+    background 0.2s ease;
+}
+.card-hover:hover {
+  transform: translateY(-2px);
+  border-color: var(--rim);
+  background: color-mix(in srgb, var(--panel) 92%, var(--fg));
+}
+
+/* terminal screen on a fixed mono row grid */
+.term {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: var(--row);
+  color: var(--secondary);
+  background: var(--screen);
+  overflow-x: auto;
+  white-space: pre;
+  text-align: left;
+}
+kbd {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  padding: 1px 7px;
+  border-radius: 6px;
+  color: var(--fg);
+  background: var(--raised);
+  border: 1px solid var(--rim);
+  border-bottom-width: 2px;
+}
+
+.hero-glow {
+  background:
+    radial-gradient(60% 55% at 18% 8%, rgba(34, 211, 238, 0.16), transparent 70%),
+    radial-gradient(55% 50% at 82% 0%, rgba(52, 211, 153, 0.12), transparent 70%),
+    radial-gradient(50% 45% at 55% 30%, rgba(251, 191, 36, 0.07), transparent 70%);
+}
+.grain {
+  background-image: linear-gradient(var(--line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--line) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(70% 60% at 50% 0%, black, transparent 75%);
+  opacity: 0.35;
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+.cursor {
+  animation: blink 1.1s steps(1) infinite;
+}
+@keyframes eq {
+  0%,
+  100% {
+    transform: scaleY(0.25);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+.eq-bar {
+  transform-origin: bottom;
+  animation: eq 1s ease-in-out infinite;
+}
+@keyframes pop {
+  0% {
+    transform: scale(0.6);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+.pop {
+  animation: pop 0.2s ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}

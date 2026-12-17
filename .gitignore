@@ -4,3 +4,7 @@ coverage/
 *.log
 .DS_Store
 ARCHITECTURE.local.md
+
+website/node_modules/
+website/.next/
+website/out/
