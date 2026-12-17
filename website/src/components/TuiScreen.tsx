@@ -106,7 +106,7 @@ export function TuiScreen() {
         onBlur={() => setFocused(false)}
         onClick={() => screen.current?.focus()}
         className={`term relative cursor-text !rounded-none p-3 outline-none transition-shadow sm:p-4 ${
-          focused ? 'shadow-[inset_0_0_0_1px_rgba(34,211,238,0.45)]' : ''
+          focused ? 'ring-1 ring-inset ring-cyan/45' : ''
         }`}
       >
         {s.quit ? (

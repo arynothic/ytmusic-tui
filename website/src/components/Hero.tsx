@@ -2,9 +2,7 @@ import { InstallWidget } from './InstallWidget';
 
 export function Hero() {
   return (
-    <section id="top" className="relative isolate overflow-hidden">
-      <div className="hero-glow absolute inset-0 -z-10" aria-hidden="true" />
-      <div className="grain absolute inset-0 -z-10" aria-hidden="true" />
+    <section id="top" className="relative">
       <div className="wrap pb-6 pt-14 text-center sm:pt-20">
         <p className="mx-auto inline-flex max-w-full items-center gap-2 rounded-full border border-rim bg-panel/70 px-3.5 py-1.5 font-mono text-[11.5px] text-secondary backdrop-blur">
           <span className="relative flex size-1.5">
@@ -16,7 +14,7 @@ export function Hero() {
 
         <h1 className="mx-auto mt-6 max-w-[16ch] text-[clamp(40px,7.5vw,80px)] font-bold leading-[1.02] tracking-[-0.035em]">
           YouTube Music, right in your{' '}
-          <span className="bg-gradient-to-r from-cyan via-green to-amber bg-clip-text text-transparent">
+          <span className="text-cyan">
             terminal.
           </span>
         </h1>

@@ -2,6 +2,7 @@ import { Github, Package } from 'lucide-react';
 import { NPM, REPO, VERSION } from '@/data/install';
 import { CopyButton } from './CopyButton';
 import { Logo } from './Logo';
+import { ThemeSwitcher } from './ThemeSwitcher';
 
 const links = [
   { href: '#install', label: 'Install' },
@@ -27,7 +28,7 @@ export function Navbar() {
             <a
               key={l.href}
               href={l.href}
-              className="rounded-lg px-3 py-1.5 text-sm text-secondary transition-colors hover:bg-raised/70 hover:text-fg"
+              className="whitespace-nowrap rounded-lg px-3 py-1.5 text-sm text-secondary transition-colors hover:bg-raised/70 hover:text-fg"
             >
               {l.label}
             </a>
@@ -35,10 +36,11 @@ export function Navbar() {
         </nav>
 
         <div className="ml-auto flex items-center gap-2 md:ml-0">
+          <ThemeSwitcher />
           <CopyButton
             text="npm i -g ytmusic-tui"
             label="npm i -g ytmusic-tui"
-            className="hidden lg:inline-flex"
+            className="hidden xl:inline-flex"
           />
           <a
             href={REPO}
@@ -48,7 +50,7 @@ export function Navbar() {
             className="inline-flex items-center gap-1.5 rounded-lg border border-rim px-2.5 py-1.5 text-xs text-secondary transition-colors hover:border-cyan/50 hover:text-fg"
           >
             <Github size={14} />
-            <span className="hidden sm:inline">arynothic/ytmusic-cli</span>
+            <span className="hidden whitespace-nowrap xl:inline">arynothic/ytmusic-cli</span>
           </a>
           <a
             href={NPM}

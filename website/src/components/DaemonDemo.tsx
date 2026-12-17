@@ -235,7 +235,7 @@ export function DaemonDemo() {
           type="button"
           disabled={busy}
           onClick={runAuto}
-          className="ml-auto inline-flex items-center gap-1.5 rounded-lg bg-cyan px-3 py-1.5 text-xs font-semibold text-black transition-opacity hover:opacity-90 disabled:opacity-40"
+          className="ml-auto inline-flex items-center gap-1.5 rounded-lg bg-cyan px-3 py-1.5 text-xs font-semibold text-bg transition-opacity hover:opacity-90 disabled:opacity-40"
         >
           <Play size={13} /> Run demo
         </button>

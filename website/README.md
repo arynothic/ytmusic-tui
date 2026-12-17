@@ -4,9 +4,9 @@ Landing and documentation site (Next.js App Router, TypeScript, Tailwind CSS v4)
 
 ```sh
 cd website
-npm install
-npm run dev     # http://localhost:3000
-npm run build   # static production build
+bun install
+bun run dev     # http://localhost:3000
+bun run build   # static production build
 ```
 
 Content lives in `src/data/` (commands, config keys, install methods, sample tracks), so docs

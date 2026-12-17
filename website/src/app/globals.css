@@ -4,18 +4,84 @@
   Tokens are derived from one background + one foreground with color-mix,
   the same trick cliamp.stream uses, so every surface stays in one family.
 */
-:root {
+/*
+  Palettes: each theme sets only six base colours. Everything else is derived.
+  --cyan is the accent (chrome, selection), --green = playing, --amber = search.
+  Theme blocks also apply to any element carrying data-theme, which the
+  switcher uses to paint its swatches from this single source of truth.
+*/
+:root,
+[data-theme='default'] {
+  color-scheme: dark;
   --bg: #0a0c10;
   --fg: #eef1f6;
   --cyan: #22d3ee;
   --green: #34d399;
   --amber: #fbbf24;
   --red: #f87171;
+}
+[data-theme='tokyo'] {
+  color-scheme: dark;
+  --bg: #1a1b26;
+  --fg: #c0caf5;
+  --cyan: #7dcfff;
+  --green: #9ece6a;
+  --amber: #e0af68;
+  --red: #f7768e;
+}
+[data-theme='catppuccin'] {
+  color-scheme: dark;
+  --bg: #1e1e2e;
+  --fg: #cdd6f4;
+  --cyan: #89dceb;
+  --green: #a6e3a1;
+  --amber: #f9e2af;
+  --red: #f38ba8;
+}
+[data-theme='gruvbox'] {
+  color-scheme: dark;
+  --bg: #282828;
+  --fg: #ebdbb2;
+  --cyan: #8ec07c;
+  --green: #b8bb26;
+  --amber: #fabd2f;
+  --red: #fb4934;
+}
+[data-theme='nord'] {
+  color-scheme: dark;
+  --bg: #2e3440;
+  --fg: #eceff4;
+  --cyan: #88c0d0;
+  --green: #a3be8c;
+  --amber: #ebcb8b;
+  --red: #bf616a;
+}
+[data-theme='paper'] {
+  color-scheme: light;
+  --bg: #fafaf7;
+  --fg: #1c1f26;
+  --cyan: #0e7490;
+  --green: #047857;
+  --amber: #b45309;
+  --red: #b91c1c;
+}
+/* Follows the viewer's Omarchy theme when the browser exposes its variables. */
+[data-theme='omarchy'] {
+  color-scheme: dark;
+  --bg: var(--omarchy-background, #0a0c10);
+  --fg: var(--omarchy-bright-foreground, var(--omarchy-foreground, #eef1f6));
+  --cyan: var(--omarchy-accent, #22d3ee);
+  --green: var(--omarchy-green, #34d399);
+  --amber: var(--omarchy-yellow, #fbbf24);
+  --red: var(--omarchy-red, #f87171);
+}
+
+:root {
   --panel: color-mix(in srgb, var(--bg) 93%, var(--fg));
   --screen: color-mix(in srgb, var(--bg) 97%, var(--fg));
   --raised: color-mix(in srgb, var(--bg) 88%, var(--fg));
-  --line: rgba(255, 255, 255, 0.08);
-  --rim: rgba(255, 255, 255, 0.16);
+  --line: color-mix(in srgb, var(--fg) 9%, transparent);
+  --rim: color-mix(in srgb, var(--fg) 18%, transparent);
   --secondary: color-mix(in srgb, var(--fg) 84%, var(--bg));
   --muted: color-mix(in srgb, var(--fg) 62%, var(--bg));
   --gutter: clamp(18px, 5vw, 56px);
@@ -128,19 +194,6 @@ kbd {
   border-bottom-width: 2px;
 }
 
-.hero-glow {
-  background:
-    radial-gradient(60% 55% at 18% 8%, rgba(34, 211, 238, 0.16), transparent 70%),
-    radial-gradient(55% 50% at 82% 0%, rgba(52, 211, 153, 0.12), transparent 70%),
-    radial-gradient(50% 45% at 55% 30%, rgba(251, 191, 36, 0.07), transparent 70%);
-}
-.grain {
-  background-image: linear-gradient(var(--line) 1px, transparent 1px),
-    linear-gradient(90deg, var(--line) 1px, transparent 1px);
-  background-size: 56px 56px;
-  mask-image: radial-gradient(70% 60% at 50% 0%, black, transparent 75%);
-  opacity: 0.35;
-}
 
 @keyframes blink {
   50% {
